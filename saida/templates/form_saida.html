@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-half">
+
+        <h1 class="title">
+          {% if pk %}Editar Saída{% else %}Registrar Saída{% endif %}
+        </h1>
+
+        {% if form.non_field_errors %}
+        <div class="notification is-danger">
+          {% for error in form.non_field_errors %}
+            <p>{{ error }}</p>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post">
+          {% csrf_token %}
+
+          <div class="field">
+            <label class="label">Produto</label>
+            <div class="control">
+              {{ form.produto }}
+            </div>
+            {% if form.produto.errors %}
+              <p class="help is-danger">{{ form.produto.errors }}</p>
+            {% endif %}
+          </div>
+
+          <div class="field">
+            <label class="label">Quantidade a Retirar</label>
+            <div class="control">
+              {{ form.quantidade }}
+            </div>
+            {% if form.quantidade.errors %}
+              <p class="help is-danger">{{ form.quantidade.errors }}</p>
+            {% endif %}
+          </div>
+
+          <div class="field is-grouped">
+            <div class="control">
+              <button type="submit" class="button is-danger">
+                <span class="icon"><i class="fas fa-minus-circle"></i></span>
+                <span>{% if pk %}Atualizar{% else %}Registrar Saída{% endif %}</span>
+              </button>
+            </div>
+            <div class="control">
+              <a href="{% url 'saida:list_saida' %}" class="button is-light">Cancelar</a>
+            </div>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

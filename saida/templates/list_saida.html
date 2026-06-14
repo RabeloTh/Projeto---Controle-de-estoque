@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="level">
+      <div class="level-left">
+        <h1 class="title">Saídas de Estoque</h1>
+      </div>
+      <div class="level-right">
+        <a href="{% url 'saida:new_saida' %}" class="button is-danger">
+          <span class="icon"><i class="fas fa-minus-circle"></i></span>
+          <span>Nova Saída</span>
+        </a>
+      </div>
+    </div>
+
+    <table class="table is-fullwidth is-striped is-hoverable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Produto</th>
+          <th>Quantidade Retirada</th>
+          <th>Data</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for saida in saidas %}
+        <tr>
+          <td>{{ saida.id }}</td>
+          <td>{{ saida.produto.produto }}</td>
+          <td>{{ saida.quantidade }}</td>
+          <td>{{ saida.criado|date:"d/m/Y H:i" }}</td>
+          <td>
+            <a href="{% url 'saida:update_saida' saida.pk %}" class="button is-small is-warning">
+              <span class="icon"><i class="fas fa-edit"></i></span>
+            </a>
+            <a href="{% url 'saida:delete_saida' saida.pk %}" class="button is-small is-danger"
+               onclick="return confirm('Cancelar esta saída e devolver ao estoque?')">
+              <span class="icon"><i class="fas fa-trash"></i></span>
+            </a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="has-text-centered has-text-grey">Nenhuma saída registrada ainda.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

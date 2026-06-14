@@ -1,0 +1,30 @@
+{% extends 'base.html' %} 
+
+{% block content %} 
+<a class="button is-link" href="{% url 'entrada:new_entrada' %}">Novo</a> 
+<table class="table"> 
+  <thead> 
+      <tr> 
+        <th>Id</th> 
+        <th>Produto</th> 
+        <th>Preço</th> 
+        <th>Quantidade</th> 
+        <th>Ações</th> 
+     </tr> 
+  </thead>
+  <tbody> 
+    {% for entrada in entradas %} 
+    <tr> 
+      <td>{{ entrada.id }}</td> 
+      <td>{{ entrada.produto }}</td> 
+      <td>{{ entrada.preco }}</td> 
+      <td>{{ entrada.quantidade }}</td> 
+      <td>
+          <a class="button is-warning" href="{% url 'entrada:update_entrada' entrada.id %}">Alterar</a>
+          <a class="button is-danger" href="{% url 'entrada:delete_entrada' entrada.id %}">Deletar</a>
+      </td> 
+    </tr> 
+    {% endfor %} 
+  </tbody> 
+</table> 
+{% endblock %}
